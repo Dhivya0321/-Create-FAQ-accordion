@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ Accordion</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff6b6b,#feca57,#48dbfb,#5f27cd);
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:800px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    font-size:40px;
+}
+
+.faq{
+    background:white;
+    border-radius:15px;
+    margin-bottom:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.question{
+    padding:20px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#5f27cd;
+}
+
+.question:hover{
+    background:#f5f5f5;
+}
+
+.answer{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.4s ease;
+    background:#fafafa;
+}
+
+.answer p{
+    padding:20px;
+    color:#555;
+    line-height:1.6;
+}
+
+.icon{
+    font-size:24px;
+    transition:0.3s;
+}
+
+.faq.active .answer{
+    max-height:200px;
+}
+
+.faq.active .icon{
+    transform:rotate(45deg);
+}
+
+@media(max-width:768px){
+    h1{
+        font-size:28px;
+    }
+
+    .question{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>❓ Frequently Asked Questions</h1>
+
+    <div class="faq">
+        <div class="question">
+            What is HTML?
+            <span class="icon">+</span>
+        </div>
+        <div class="answer">
+            <p>
+                HTML stands for HyperText Markup Language.
+                It is used to create web pages and website structures.
+            </p>
+        </div>
+    </div>
+
+    <div class="faq">
+        <div class="question">
+            What is CSS?
+            <span class="icon">+</span>
+        </div>
+        <div class="answer">
+            <p>
+                CSS stands for Cascading Style Sheets.
+                It is used to style and design web pages.
+            </p>
+        </div>
+    </div>
+
+    <div class="faq">
+        <div class="question">
+            What is JavaScript?
+            <span class="icon">+</span>
+        </div>
+        <div class="answer">
+            <p>
+                JavaScript adds interactivity and dynamic
+                functionality to websites.
+            </p>
+        </div>
+    </div>
+
+    <div class="faq">
+        <div class="question">
+            Is this accordion responsive?
+            <span class="icon">+</span>
+        </div>
+        <div class="answer">
+            <p>
+                Yes! This FAQ accordion works perfectly
+                on desktop, tablet, and mobile devices.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const faqs = document.querySelectorAll(".faq");
+
+faqs.forEach(faq => {
+    faq.addEventListener("click", () => {
+        faq.classList.toggle("active");
+    });
+});
+</script>
+
+</body>
+</html>
